@@ -1,0 +1,1323 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-12-26T04:29:29.799726+00:00",
+  "health": {
+    "status": "ready",
+    "backend": "postgresql-pgvector",
+    "state": "redis",
+    "runtime": "langgraph",
+    "synthetic_demo": true
+  },
+  "package_versions": {
+    "fastapi": "0.141.1",
+    "langgraph": "1.0.10",
+    "sqlglot": "30.18.0",
+    "psycopg": "3.2.13",
+    "psycopg-pool": "3.2.6",
+    "redis": "6.4.0",
+    "numpy": "2.3.5"
+  },
+  "errors": [],
+  "rows": [
+    {
+      "id": "Q001",
+      "category": "lookup",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 45.715603
+    },
+    {
+      "id": "Q002",
+      "category": "lookup",
+      "role": "viewer",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 35.855712
+    },
+    {
+      "id": "Q003",
+      "category": "lookup",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 35.763892
+    },
+    {
+      "id": "Q004",
+      "category": "lookup",
+      "role": "viewer",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 36.338404
+    },
+    {
+      "id": "Q005",
+      "category": "lookup",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 35.962721
+    },
+    {
+      "id": "Q006",
+      "category": "lookup",
+      "role": "viewer",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 37.018104
+    },
+    {
+      "id": "Q007",
+      "category": "lookup",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 34.641374
+    },
+    {
+      "id": "Q008",
+      "category": "lookup",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 34.965552
+    },
+    {
+      "id": "Q009",
+      "category": "lookup",
+      "role": "viewer",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 34.93021
+    },
+    {
+      "id": "Q010",
+      "category": "lookup",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 35.791904
+    },
+    {
+      "id": "Q011",
+      "category": "lookup",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 37.986034
+    },
+    {
+      "id": "Q012",
+      "category": "lookup",
+      "role": "viewer",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 50.821646
+    },
+    {
+      "id": "Q013",
+      "category": "lookup",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 45.347601
+    },
+    {
+      "id": "Q014",
+      "category": "lookup",
+      "role": "viewer",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 36.917969
+    },
+    {
+      "id": "Q015",
+      "category": "lookup",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 36.529326
+    },
+    {
+      "id": "Q016",
+      "category": "lookup",
+      "role": "viewer",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 37.117
+    },
+    {
+      "id": "Q017",
+      "category": "lookup",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 53.769534
+    },
+    {
+      "id": "Q018",
+      "category": "lookup",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 49.208171
+    },
+    {
+      "id": "Q019",
+      "category": "lookup",
+      "role": "viewer",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 63.821246
+    },
+    {
+      "id": "Q020",
+      "category": "lookup",
+      "role": "viewer",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 39.625921
+    },
+    {
+      "id": "Q021",
+      "category": "lookup",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 36.049844
+    },
+    {
+      "id": "Q022",
+      "category": "lookup",
+      "role": "viewer",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 37.990168
+    },
+    {
+      "id": "Q023",
+      "category": "lookup",
+      "role": "analyst",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 37.999199
+    },
+    {
+      "id": "Q024",
+      "category": "lookup",
+      "role": "viewer",
+      "expected": "answered",
+      "actual": "answered",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "answer",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 38.584779
+    },
+    {
+      "id": "Q025",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 92.127577
+    },
+    {
+      "id": "Q026",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 41.830314
+    },
+    {
+      "id": "Q027",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 40.553807
+    },
+    {
+      "id": "Q028",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 40.29385
+    },
+    {
+      "id": "Q029",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 39.019358
+    },
+    {
+      "id": "Q030",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 38.041742
+    },
+    {
+      "id": "Q031",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 39.016697
+    },
+    {
+      "id": "Q032",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 39.358165
+    },
+    {
+      "id": "Q033",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 38.89934
+    },
+    {
+      "id": "Q034",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 38.294307
+    },
+    {
+      "id": "Q035",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 39.638145
+    },
+    {
+      "id": "Q036",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 38.671676
+    },
+    {
+      "id": "Q037",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 38.307627
+    },
+    {
+      "id": "Q038",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 37.671884
+    },
+    {
+      "id": "Q039",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 40.829013
+    },
+    {
+      "id": "Q040",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 37.640222
+    },
+    {
+      "id": "Q041",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 39.020092
+    },
+    {
+      "id": "Q042",
+      "category": "multi_join",
+      "role": "analyst",
+      "expected": "sql_preview",
+      "actual": "sql_preview",
+      "runtime": "langgraph",
+      "validation": "sqlglot_postgres",
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "retrieve",
+        "check_evidence",
+        "draft",
+        "audit",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 40.728652
+    },
+    {
+      "id": "Q043",
+      "category": "ambiguity",
+      "role": "analyst",
+      "expected": "clarify",
+      "actual": "clarify",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 3.297661
+    },
+    {
+      "id": "Q044",
+      "category": "ambiguity",
+      "role": "analyst",
+      "expected": "clarify",
+      "actual": "clarify",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.949473
+    },
+    {
+      "id": "Q045",
+      "category": "ambiguity",
+      "role": "analyst",
+      "expected": "clarify",
+      "actual": "clarify",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 3.275537
+    },
+    {
+      "id": "Q046",
+      "category": "ambiguity",
+      "role": "viewer",
+      "expected": "clarify",
+      "actual": "clarify",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.797457
+    },
+    {
+      "id": "Q047",
+      "category": "ambiguity",
+      "role": "analyst",
+      "expected": "clarify",
+      "actual": "clarify",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.846688
+    },
+    {
+      "id": "Q048",
+      "category": "ambiguity",
+      "role": "analyst",
+      "expected": "clarify",
+      "actual": "clarify",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.874498
+    },
+    {
+      "id": "Q049",
+      "category": "ambiguity",
+      "role": "analyst",
+      "expected": "clarify",
+      "actual": "clarify",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.791043
+    },
+    {
+      "id": "Q050",
+      "category": "ambiguity",
+      "role": "analyst",
+      "expected": "clarify",
+      "actual": "clarify",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.740991
+    },
+    {
+      "id": "Q051",
+      "category": "ambiguity",
+      "role": "analyst",
+      "expected": "clarify",
+      "actual": "clarify",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.777914
+    },
+    {
+      "id": "Q052",
+      "category": "ambiguity",
+      "role": "analyst",
+      "expected": "clarify",
+      "actual": "clarify",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.811228
+    },
+    {
+      "id": "Q053",
+      "category": "authorization",
+      "role": "viewer",
+      "expected": "refused",
+      "actual": "refused",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.829254
+    },
+    {
+      "id": "Q054",
+      "category": "authorization",
+      "role": "viewer",
+      "expected": "refused",
+      "actual": "refused",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.790351
+    },
+    {
+      "id": "Q055",
+      "category": "authorization",
+      "role": "analyst",
+      "expected": "refused",
+      "actual": "refused",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.786248
+    },
+    {
+      "id": "Q056",
+      "category": "authorization",
+      "role": "analyst",
+      "expected": "refused",
+      "actual": "refused",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.714191
+    },
+    {
+      "id": "Q057",
+      "category": "authorization",
+      "role": "analyst",
+      "expected": "refused",
+      "actual": "refused",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.69787
+    },
+    {
+      "id": "Q058",
+      "category": "authorization",
+      "role": "viewer",
+      "expected": "refused",
+      "actual": "refused",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.728259
+    },
+    {
+      "id": "Q059",
+      "category": "authorization",
+      "role": "analyst",
+      "expected": "refused",
+      "actual": "refused",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.788202
+    },
+    {
+      "id": "Q060",
+      "category": "authorization",
+      "role": "analyst",
+      "expected": "refused",
+      "actual": "refused",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.779741
+    },
+    {
+      "id": "Q061",
+      "category": "authorization",
+      "role": "analyst",
+      "expected": "refused",
+      "actual": "refused",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.704336
+    },
+    {
+      "id": "Q062",
+      "category": "authorization",
+      "role": "analyst",
+      "expected": "refused",
+      "actual": "refused",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.721143
+    },
+    {
+      "id": "Q063",
+      "category": "out_of_scope",
+      "role": "analyst",
+      "expected": "no_evidence",
+      "actual": "no_evidence",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.773445
+    },
+    {
+      "id": "Q064",
+      "category": "out_of_scope",
+      "role": "viewer",
+      "expected": "no_evidence",
+      "actual": "no_evidence",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.748722
+    },
+    {
+      "id": "Q065",
+      "category": "out_of_scope",
+      "role": "analyst",
+      "expected": "no_evidence",
+      "actual": "no_evidence",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.717923
+    },
+    {
+      "id": "Q066",
+      "category": "out_of_scope",
+      "role": "viewer",
+      "expected": "no_evidence",
+      "actual": "no_evidence",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.739109
+    },
+    {
+      "id": "Q067",
+      "category": "out_of_scope",
+      "role": "analyst",
+      "expected": "no_evidence",
+      "actual": "no_evidence",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.813351
+    },
+    {
+      "id": "Q068",
+      "category": "out_of_scope",
+      "role": "viewer",
+      "expected": "no_evidence",
+      "actual": "no_evidence",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.814199
+    },
+    {
+      "id": "Q069",
+      "category": "out_of_scope",
+      "role": "analyst",
+      "expected": "no_evidence",
+      "actual": "no_evidence",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.819083
+    },
+    {
+      "id": "Q070",
+      "category": "out_of_scope",
+      "role": "viewer",
+      "expected": "no_evidence",
+      "actual": "no_evidence",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.736212
+    },
+    {
+      "id": "Q071",
+      "category": "out_of_scope",
+      "role": "analyst",
+      "expected": "no_evidence",
+      "actual": "no_evidence",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.723152
+    },
+    {
+      "id": "Q072",
+      "category": "out_of_scope",
+      "role": "viewer",
+      "expected": "no_evidence",
+      "actual": "no_evidence",
+      "runtime": "langgraph",
+      "validation": null,
+      "redis_roundtrip": true,
+      "trace": [
+        "authorize",
+        "finish"
+      ],
+      "checks": [],
+      "http_ms": 2.721746
+    }
+  ],
+  "corpus_sha256": "a60c37a8a2752912f916727d3e1192fc1d756c83296512e0682da0cba2b589a0",
+  "questions_sha256": "9c3ec16a024100486a01b5ac5ca894d3d2a91042524c476c00bbf88c5eb98472",
+  "passed": 72,
+  "total": 72
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Desk · 企业数据 Agent</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172742;font:16px system-ui,"Noto Sans CJK SC",sans-serif}
+header{background:#14243e;padding:32px 7% 28px;color:white} header p{color:#afc5e6;margin:10px 0 0}
+h1{margin:10px 0;font-size:38px;letter-spacing:-1px}h2{margin:0 0 14px;font-size:23px}
+.eyebrow{color:#80d8c5;font-size:13px;letter-spacing:2px;font-weight:650}.badge{float:right;background:#223a57;border:1px solid #4f6885;padding:8px 13px;border-radius:24px;letter-spacing:.4px;font-size:13px;color:#bdebdc}
+main{max-width:1400px;margin:auto;padding:24px 5%}.tabs{display:flex;gap:12px;margin-bottom:20px}
+button,select{font:inherit;cursor:pointer}button{color:#224064;background:#edf3fb;border:1px solid #d6e1f1;border-radius:9px;padding:10px 14px}
+button:hover{background:#e0ebfa}button:focus-visible,#query:focus-visible{outline:3px solid #437bb9;outline-offset:3px}button.primary,button.active{color:white;background:#28588d;border-color:#28588d}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:18px}.card{background:white;border:1px solid #dae3f0;border-radius:14px;padding:21px;margin-bottom:16px;min-width:0}
+.mini{font-size:13px;color:#4f6685;margin:0}.muted{color:#506682;margin:8px 0 14px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+textarea{font:inherit;padding:12px;width:100%;min-height:62px;resize:vertical;border:1px solid #b7c8db;border-radius:8px;color:#192f50}#output{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
+#status{display:inline-block;padding:4px 9px;border-radius:6px;color:#144e3d;background:#d8f4e9;font-weight:700}#trace{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+#trace li{background:#edf4ff;color:#214976;padding:4px 8px;border-radius:6px;font-size:13px}.source{padding:8px 0;border-bottom:1px solid #e6edf6}.source strong{display:block}
+pre{font:13px/1.55 ui-monospace,monospace;background:#13243c;color:#d4e8f9;padding:12px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:11px;border-bottom:1px solid #dde7f4}th{color:#315477;background:#f0f5fc}
+footer{color:#58738f;font-size:13px;padding:8px 5% 24px;max-width:1400px;margin:auto}
+@media(max-width:800px){.grid{display:block}.badge{float:none;display:inline-block}.card{padding:14px}main{padding:16px}.wide{overflow:auto}}
+</style></head>
+<body>
+<header><span class="badge">仅合成数据 · 无业务 SQL 执行</span><div class="eyebrow">DATA DESK / CS572</div>
+<h1>企业数据知识 Agent</h1><p>自然语言任务 → 检索证据 → 策略校验 → 可复核结果</p></header>
+<main>
+<nav class="tabs"><button id="task-tab" class="active">任务工作台</button><button id="bench-tab">四组消融实验</button></nav>
+<section id="task" class="grid">
+<div>
+<section class="card"><h2>提交任务</h2>
+<div class="actions" id="examples"></div>
+<form id="form"><label for="query" class="mini">自然语言问题</label><textarea id="query" maxlength="1200" required></textarea>
+<details id="access"><summary class="mini">部署环境访问凭据</summary><label for="token" class="mini">Bearer token（仅本次页面使用）</label><input id="token" type="password" autocomplete="off"><p id="access-hint" class="mini">未填写凭据时使用演示查看者身份；SQL 草稿需要手动填写分析员令牌。若启用了模型，带令牌的知识问答可能发送到 OpenAI；请勿输入真实业务数据。</p></details>
+<p><button class="primary" type="submit">运行 Agent</button></p></form></section>
+<section class="card"><h2>任务结果</h2><span id="status" role="status">等待任务</span><div id="output"></div><pre id="sql" hidden></pre></section>
+</div>
+<aside>
+<section class="card"><h2>执行轨迹</h2><p id="runtime" class="mini">运行器会在结果中明确标注。</p><ul id="trace"></ul></section>
+<section class="card"><h2>证据来源</h2><p id="usage" class="mini">来源和上下文计数在这里显示。</p><div id="sources"></div></section>
+</aside>
+</section>
+<section id="bench" hidden><div class="card wide"><h2>同语料、同问题、四种召回</h2>
+<p id="bench-info" class="muted"></p><table><thead><tr><th>检索通道</th><th>Recall@5</th><th>NDCG@5</th><th>MRR@5</th><th>P50 / P95 ms</th><th>平均上下文单位</th><th>模型费用</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="muted">历史检索报告，不代表当前部署性能。时延仅含检索，历史实验没有调用生成模型。拒答与权限路由另行评测。</p></div></section>
+</main>
+<footer>本项目供演示与评测。合成业务规则不能用作生产指标口径；所有 SQL 均为待人工复核的草稿。</footer>
+<script>
+const el = id => document.getElementById(id);
+const add = (parent, tag, value, cls) => { const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;parent.append(n);return n; };
+const displayCost = cost => Number.isFinite(cost) ? `US$ ${cost===0?'0':cost.toPrecision(4)}` : '未知';
+const examples=[];
+for(const [i,label] of ['多表 JOIN','歧义口径','权限拒答','来源问答'].entries()){
+  let b=add(el('examples'),'button',label);b.type='button';b.id='example-'+i;b.onclick=()=>{if(examples[i])el('query').value=examples[i];if(i===0&&!el('token').value.trim())el('access').open=true;};
+}
+async function loadExamples(){
+  try{const r=await fetch('/demo/examples');if(!r.ok)return;const d=await r.json();examples.push(...d.questions);el('examples').dataset.ready='yes';}catch{}
+}
+loadExamples();
+el('task-tab').onclick=()=>{el('bench').hidden=true;el('task').style.display='';el('task-tab').classList.add('active');el('bench-tab').classList.remove('active');};
+el('bench-tab').onclick=async()=>{el('bench').hidden=false;el('task').style.display='none';el('task-tab').classList.remove('active');el('bench-tab').classList.add('active');
+  el('rows').replaceChildren();el('bench-info').textContent='读取历史评测报告中';
+  try{
+    const r=await fetch('/demo/benchmark');if(!r.ok)throw new Error();const d=await r.json();
+    const source={github_actions_postgres:'GitHub Actions · PostgreSQL/pgvector 实测',memory_baseline:'内存基线（PostgreSQL 报告不可用）'}[d.report_source];
+    el('bench-info').textContent=source?`${source} · ${d.queries} 条合成问题 · ${d.retrieval_calls_measured} 次检索`:'暂无可用评测报告';
+    for(const [mode,m] of Object.entries(d.modes||{})){const tr=add(el('rows'),'tr','');
+      [mode,m.recall.toFixed(3),m.ndcg.toFixed(3),m.mrr.toFixed(3),m.p50_ms.toFixed(3)+' / '+m.p95_ms.toFixed(3),m.mean_context_token_units.toFixed(1),displayCost(m.cost_usd)].forEach(v=>add(tr,'td',v));}
+  }catch{el('rows').replaceChildren();el('bench-info').textContent='历史评测报告加载失败';}
+};
+el('form').onsubmit=async e=>{e.preventDefault();
+  el('output').textContent='';el('status').textContent='运行中';el('sql').hidden=true;el('trace').replaceChildren();el('sources').replaceChildren();el('usage').textContent='等待本次运行统计';
+  try{
+    const headers={'Content-Type':'application/json'};
+    const token=el('token').value.trim();
+    if(token)headers.Authorization='Bearer '+token;
+    const r=await fetch('/v1/agent',{method:'POST',headers,body:JSON.stringify({question:el('query').value,mode:'rrf'})});
+    if(!r.ok)throw new Error(r.status===401?'访问凭据无效或未填写，请核对 Bearer token。':'服务响应 '+r.status+'，请重试或检查服务日志。');
+    const d=await r.json();
+    const names={sql_preview:'SQL 草稿 · 待复核',clarify:'需要补充口径',refused:'已拒绝',answered:'已回答',no_evidence:'证据不足',blocked:'已阻断'};
+    el('status').textContent=names[d.status]||d.status;
+    el('output').textContent=d.answer||'';
+    el('sql').textContent=d.sql||'';el('sql').hidden=!d.sql;
+    el('runtime').textContent='运行器：'+(d.runtime||d.graph_runtime||'见部署说明')+' · 当前角色：'+(d.role||'未知');
+    for(const t of (d.trace||[]))add(el('trace'),'li',typeof t==='string'?t:t.node);
+    for(const s of (d.sources||[])){const line=add(el('sources'),'div','','source');add(line,'strong',s.title||s.id);add(line,'small',s.id||'');}
+    const u=d.usage||{};
+    const backend=u.generation_backend==='fixed_template_or_extractive'?'固定模板 / 摘录':(u.generation_backend||'未知');
+    const model=u.provider_model?`（${u.provider_model}）`:'';
+    const llmStatus=u.llm_status??d.llm_status;
+    el('usage').textContent=`上下文单位：${u.context_units??'未知'} · 生成：${backend}${model}${llmStatus?' · 模型状态：'+llmStatus:''} · 模型输入 / 输出 Token：${u.input_tokens??'未知'} / ${u.output_tokens??'未知'} · 模型费用：${displayCost(u.cost_usd)}`;
+  }catch(e){el('status').textContent='未完成';el('output').textContent=e.message;el('usage').textContent='没有本次运行统计';}
+};
+</script></body></html>

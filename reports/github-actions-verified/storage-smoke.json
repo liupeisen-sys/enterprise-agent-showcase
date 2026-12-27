@@ -1,0 +1,92 @@
+{
+  "postgres": {
+    "postgres": "17.10 (Debian 17.10-1.pgdg12+1)",
+    "pgvector": "0.8.2"
+  },
+  "redis_server_version": "7.4.12",
+  "redis_ttl_round_trip": true,
+  "rank_checks": [
+    {
+      "mode": "bm25",
+      "role": "analyst",
+      "hits": 5
+    },
+    {
+      "mode": "bm25",
+      "role": "viewer",
+      "hits": 5
+    },
+    {
+      "mode": "symbol",
+      "role": "analyst",
+      "hits": 5
+    },
+    {
+      "mode": "symbol",
+      "role": "viewer",
+      "hits": 5
+    },
+    {
+      "mode": "vector",
+      "role": "analyst",
+      "hits": 5
+    },
+    {
+      "mode": "vector",
+      "role": "viewer",
+      "hits": 5
+    },
+    {
+      "mode": "rrf",
+      "role": "analyst",
+      "hits": 5
+    },
+    {
+      "mode": "rrf",
+      "role": "viewer",
+      "hits": 5
+    },
+    {
+      "mode": "bm25",
+      "role": "analyst",
+      "hits": 0
+    },
+    {
+      "mode": "bm25",
+      "role": "viewer",
+      "hits": 0
+    },
+    {
+      "mode": "symbol",
+      "role": "analyst",
+      "hits": 1
+    },
+    {
+      "mode": "symbol",
+      "role": "viewer",
+      "hits": 1
+    },
+    {
+      "mode": "vector",
+      "role": "analyst",
+      "hits": 0
+    },
+    {
+      "mode": "vector",
+      "role": "viewer",
+      "hits": 0
+    },
+    {
+      "mode": "rrf",
+      "role": "analyst",
+      "hits": 1
+    },
+    {
+      "mode": "rrf",
+      "role": "viewer",
+      "hits": 1
+    }
+  ],
+  "runtime_read_only": true,
+  "corpus_fingerprint": "dee4ab2cc88d5aec246f26c7bf37982647b3c7d9024fb2c47e8425ce95475ccb"
+}

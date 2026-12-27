@@ -1,0 +1,59 @@
+name: enterprise-agent-v3
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.2-pg17
+    environment:
+      POSTGRES_DB: knowledge
+      POSTGRES_USER: kb_owner
+      POSTGRES_PASSWORD: ${KB_POSTGRES_OWNER_PASSWORD:-local-owner-demo}
+      KB_POSTGRES_READER_PASSWORD: ${KB_POSTGRES_READER_PASSWORD:-local-reader-demo}
+      KB_POSTGRES_WRITER_PASSWORD: ${KB_POSTGRES_WRITER_PASSWORD:-local-writer-demo}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+      - ./db/010_demo_roles.sh:/docker-entrypoint-initdb.d/010_demo_roles.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U kb_owner -d knowledge']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    command: [redis-server, --save, '', --appendonly, 'no', --maxmemory, 64mb, --maxmemory-policy, allkeys-lru]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 3s
+      timeout: 2s
+      retries: 15
+  seed:
+    build: .
+    image: enterprise-agent-v3-app:local
+    command: [python, -m, enterprise_kb.seed]
+    environment:
+      KB_SEED_DATABASE_URL: postgresql://kb_writer:${KB_POSTGRES_WRITER_PASSWORD:-local-writer-demo}@postgres:5432/knowledge
+    depends_on:
+      postgres:
+        condition: service_healthy
+  api:
+    build: .
+    image: enterprise-agent-v3-app:local
+    environment:
+      KB_DATABASE_URL: postgresql://kb_reader:${KB_POSTGRES_READER_PASSWORD:-local-reader-demo}@postgres:5432/knowledge
+      KB_REDIS_URL: redis://redis:6379/0
+      KB_LOCAL_DEMO: ${KB_LOCAL_DEMO:-1}
+      KB_DEMO_VIEWER_TOKEN: ${KB_DEMO_VIEWER_TOKEN:-local-viewer-demo-only}
+      KB_DEMO_ANALYST_TOKEN: ${KB_DEMO_ANALYST_TOKEN:-local-analyst-demo-only}
+      KB_LLM_PROVIDER: ${KB_LLM_PROVIDER:-off}
+      KB_LLM_ALLOW_OUTBOUND: ${KB_LLM_ALLOW_OUTBOUND:-0}
+      KB_LLM_MODEL: ${KB_LLM_MODEL:-gpt-4.1-mini}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports:
+      - '127.0.0.1:${KB_PORT:-8000}:8000'
+    init: true
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+volumes:
+  pgdata:
